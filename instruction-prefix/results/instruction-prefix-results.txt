@@ -1,0 +1,406 @@
+========================================================================
+INSTRUCTION PREFIX RECALL BENCHMARK
+Date: 2026-05-07
+Model: text-embedding-3-small (1536 dimensions)
+Corpus: 120 documents, 12 topic groups
+Queries: 120 with ground truth
+Prefix: "search_query: " (Hornet.dev asymmetric instruction prefix)
+========================================================================
+
+SUMMARY
+------------------------------------------------------------------------
+Metric                      WITH prefix   WITHOUT prefix      Delta
+------------------------------------------------------------------------
+Recall@1                         90.8%           90.8%     +0.0%
+Recall@3                         95.0%           95.8%     -0.9%
+Recall@5                         96.7%           96.7%     +0.0%
+Recall@10                        99.2%          100.0%     -0.8%
+MRR                             0.9372          0.9388     -0.2%
+------------------------------------------------------------------------
+
+RECALL@3 BY DIFFICULTY
+------------------------------------------------------------------------
+  easy       WITH: 96% (45/47)  WITHOUT: 98% (46/47)
+  medium     WITH: 98% (50/51)  WITHOUT: 98% (50/51)
+  hard       WITH: 86% (19/22)  WITHOUT: 86% (19/22)
+
+PER-QUERY DETAIL
+------------------------------------------------------------------------
+ID    Difficulty  WITH rank    NO rank   Winner  Query
+------------------------------------------------------------------------
+q1    easy                2          1     NONE  Hva er Core Web Vitals og hva bør verdiene ligge på?
+q2    medium              1          1      TIE  Hvordan påvirker JavaScript-rendering SEO-rangeringer?
+q3    easy                1          1      TIE  Hva er crawl-budsjett og hvordan optimaliserer jeg det?
+q4    easy                1          1      TIE  Hvordan setter jeg opp XML-sitemaps for et stort nettst
+q5    medium              1          1      TIE  Hvilke feil er vanligst ved migrering til HTTPS?
+q6    hard                1          1      TIE  Hvilke typer JSON-LD bør jeg implementere?
+q7    medium              1          1      TIE  Hva er kravene for mobiloptimalisering etter mobile-fir
+q8    easy                1          1      TIE  Hvordan bruker jeg kanoniske URLer for å unngå duplikat
+q9    medium              1          1      TIE  Hva er optimal intern lenkestruktur for SEO?
+q10   hard                2          2      TIE  Hvordan måler jeg effekten av sidehastighet på konverte
+q11   hard                1          1      TIE  Hva er den mest effektive innholdsstrategien for B2B-ma
+q12   easy                1          1      TIE  Hvorfor er casestudier viktige i B2B?
+q13   easy                1          1      TIE  Hva er account-based marketing og hvordan fungerer det 
+q14   medium              1          1      TIE  Hva er normal åpningsrate for B2B-nyhetsbrev i Norge?
+q15   medium              1          1      TIE  Hvordan bygger jeg thought leadership gjennom innhold?
+q16   medium              1          1      TIE  Hvordan distribuerer jeg B2B-innhold effektivt?
+q17   easy                1          1      TIE  Hva er lead scoring i marketing automation?
+q18   medium              1          1      TIE  Fungerer videomarkedsføring i B2B-segmentet?
+q19   hard                1          1      TIE  Hvor mye research gjør B2B-kjøpere før de tar kontakt?
+q20   hard                1          1      TIE  Hvordan beregner jeg ROI på innholdsmarkedsføring i B2B
+q21   medium              1          1      TIE  Hvordan optimaliserer jeg Google Business Profile for b
+q22   easy                1          1      TIE  Hva er NAP-konsistens og hvorfor er det viktig?
+q23   medium              1          1      TIE  Hvilke søkeord bruker folk i lokale søk i Norge?
+q24   easy                1          1      TIE  Hva bestemmer rangeringen i Google Maps?
+q25   easy                1          1      TIE  Hvor viktig er kundeanmeldelser for lokal SEO?
+q26   medium              1          1      TIE  Hvordan lager jeg lokale landingssider for flere lokasj
+q27   hard                2          1     NONE  Hvordan bygger jeg lokale lenker i Norge?
+q28   medium              1          1      TIE  Hvilken schema markup trenger en lokal bedrift?
+q29   easy                1          1      TIE  Er voice search viktig for lokale bedrifter?
+q30   medium              1          1      TIE  Hvordan kommer jeg inn i Google Local Pack?
+q31   hard                6          6      TIE  Hvilken linkbyggingsmetode gir flest høykvalitets lenke
+q32   easy                1          1      TIE  Hva er broken link building og hvordan fungerer det?
+q33   easy                1          1      TIE  Er gjesteblogging fortsatt effektivt for SEO?
+q34   medium              1          1      TIE  Hvor finner jeg ressurssider som godtar lenker?
+q35   hard               28         10     NONE  Hvilken type innhold tiltrekker naturlige lenker?
+q36   medium              1          1      TIE  Hvordan fordeler jeg linkjuice internt på nettstedet?
+q37   easy                1          1      TIE  Hva skjer hvis Google oppdager kjøpte lenker?
+q38   easy                1          1      TIE  Hva er HARO og hvordan bruker jeg det for linkbygging?
+q39   medium              1          1      TIE  Hvordan analyserer jeg konkurrentenes lenkeprofil?
+q40   medium              1          1      TIE  Hva er sunn anchor text-distribusjon?
+q41   hard                1          1      TIE  Hvordan forbedrer jeg SEO for en norsk nettbutikk?
+q42   easy                1          1      TIE  Hva gjør jeg med utsolgte produktsider?
+q43   medium              1          1      TIE  Hvordan unngår jeg duplisert innhold fra filtreringsnav
+q44   easy                2          2      TIE  Hva er riktig Product schema for norske nettbutikker?
+q45   medium              1          1      TIE  Hvordan forbereder jeg nettbutikken for Black Friday SE
+q46   easy                1          1      TIE  Hjelper produktanmeldelser fra kunder med SEO?
+q47   medium              1          1      TIE  Hvor mye påvirker lastetid konverteringsraten i nettbut
+q48   medium              1          1      TIE  Trenger jeg hreflang for en nettbutikk som selger i hel
+q49   hard                6          4     NONE  Hva slags innhold bør en nettbutikk produsere for SEO?
+q50   easy                1          1      TIE  Hvordan reduserer jeg frafallet i checkout?
+q51   medium              1          1      TIE  Hvordan implementerer jeg FAQ-schema for bedre CTR?
+q52   easy                1          1      TIE  Hva er HowTo-schema og når bør jeg bruke det?
+q53   easy                4          6   PREFIX  Hvilken structured data trenger blogginnlegg?
+q54   easy                4          3     NONE  Hva bør Organization-schema inneholde?
+q55   easy                1          1      TIE  Gir BreadcrumbList-schema bedre visning i Google?
+q56   medium              1          1      TIE  Hvordan setter jeg opp Product-schema med norske kroner
+q57   easy                1          1      TIE  Finnes det schema for arrangementer og konferanser?
+q58   medium              1          1      TIE  Hvordan markerer jeg videoinnhold med structured data?
+q59   medium              1          1      TIE  Hvilke verktøy bruker jeg for å validere schema-markup?
+q60   hard                1          1      TIE  Hva er nested schema og hvordan kobler jeg entiteter?
+q61   hard                1          2   PREFIX  Hvordan gjør jeg innholdet mitt siterbart for AI-søkemo
+q62   medium              1          2   PREFIX  Hva er retrieval-kvalitet og hvorfor påvirker det AI-sv
+q63   medium              1          1      TIE  Hvor mange kilder siterer Perplexity vanligvis per svar
+q64   medium              1          1      TIE  Vises mitt innhold i Google AI Overviews?
+q65   easy                1          1      TIE  Hvilken søkeindeks bruker ChatGPT for å finne kilder?
+q66   hard                1          1      TIE  Hva er grunnpilarene i en AEO-strategi?
+q67   easy                1          1      TIE  Må jeg gi AI-crawlere tilgang i robots.txt?
+q68   medium              1          1      TIE  Hva er corpus noise og hvordan påvirker det retrieval?
+q69   easy                1          1      TIE  Hvordan sjekker jeg om AI-søkemotorer siterer nettstede
+q70   hard                1          1      TIE  Hva er distractor-effekten i kontekstvinduet?
+q71   medium              1          1      TIE  Hvordan klassifiserer jeg søkeintent for nøkkelord?
+q72   easy                1          1      TIE  Hva er nøkkelord-kannibalisering og hvordan fikser jeg 
+q73   easy                1          1      TIE  Hvorfor konverterer long-tail søkeord bedre?
+q74   easy                1          1      TIE  Hva er topic clusters og nøkkelordklynger?
+q75   medium              1          1      TIE  Hvor lavt er søkevolumet for norske nøkkelord sammenlig
+q76   easy                1          1      TIE  Hvordan bruker jeg Google Trends for å finne sesongvari
+q77   medium              1          1      TIE  Hvordan finner jeg nøkkelordgap mot konkurrentene?
+q78   medium              1          1      TIE  Kan People Also Ask brukes som kilde til innholdsideer?
+q79   easy                1          1      TIE  Hva betyr keyword difficulty og hvor bør jeg starte?
+q80   hard                1          1      TIE  Bør jeg velge nøkkelord basert på søkevolum eller SERP-
+q81   hard                1          1      TIE  Hvordan optimaliserer jeg landingssider for norske B2B-
+q82   easy                1          1      TIE  Hva er exit-intent popups og fungerer de?
+q83   medium              1          1      TIE  Hvor lang tid tar en A/B-test på norske nettsteder?
+q84   easy                1          1      TIE  Hvilken CTA-tekst konverterer best?
+q85   medium             10          7     NONE  Hvor mye påvirker antall skjemafelt konverteringsraten?
+q86   easy                1          1      TIE  Hva viser heatmap-analyse om brukeratferd?
+q87   medium              1          1      TIE  Hva er best practice for SaaS-prissider?
+q88   medium              1          1      TIE  Hvorfor er mobilkonvertering lavere enn desktop?
+q89   hard                1          1      TIE  Kan personalisering basert på trafikkilde øke konverter
+q90   medium              1          1      TIE  Hvilke tillitssignaler øker konverteringsraten mest?
+q91   medium              1          1      TIE  Hvordan implementerer jeg hreflang for nordiske nettste
+q92   easy                1          1      TIE  Hva er riktig domenestruktur for flere nordiske markede
+q93   easy                1          1      TIE  Hvorfor rangerer maskinoversatte sider dårlig?
+q94   medium              1          1      TIE  Hva er forskjellen på norske, svenske og danske SEO-søk
+q95   easy                1          1      TIE  Bør jeg sette opp separate GSC-properties per land?
+q96   medium              1          1      TIE  Hjelper lokale lenker fra andre nordiske land med geota
+q97   easy                1          1      TIE  Må jeg tilpasse valuta og måleenheter per marked?
+q98   medium              2          2      TIE  Hva betyr innholdslokalisering utover ren oversettelse?
+q99   hard                1          1      TIE  Hvorfor bør finsk SEO behandles separat fra skandinavis
+q100  medium              1          1      TIE  Kan hreflang implementeres via HTTP-headers i stedet fo
+q101  medium              1          1      TIE  Hva er content audit og hvorfor bør jeg gjennomføre det
+q102  easy                1          1      TIE  Hvor ofte bør en B2B-bedrift publisere blogginnlegg?
+q103  medium              1          1      TIE  Hvordan bygger topic clusters tematisk autoritet?
+q104  medium              1          1      TIE  Er det bedre å oppdatere gamle artikler enn å skrive ny
+q105  easy                1          1      TIE  Hvordan gjenbruker jeg innhold på tvers av kanaler?
+q106  easy                1          1      TIE  Hva er skyscraper-teknikken for innholdsproduksjon?
+q107  hard                1          1      TIE  Hvordan kobler jeg nøkkelord til faser i kjøpsreisen?
+q108  easy                1          1      TIE  Hva er content gap-analyse og hvordan gjør jeg det?
+q109  easy                1          1      TIE  Hva betyr E-E-A-T og hvorfor er det viktig for SEO?
+q110  medium              1          1      TIE  Hva er optimal artikkellengde for norske B2B-blogger?
+q111  medium              1          1      TIE  Hva er viktigste funksjoner i Google Search Console for
+q112  medium              1          1      TIE  Hvordan setter jeg opp GA4 event-tracking for SEO?
+q113  hard                1          1      TIE  Hvilke KPIer bør jeg rapportere på i SEO?
+q114  medium              1          1      TIE  Hvilket rank-tracking-verktøy fungerer best for norske 
+q115  easy                1          1      TIE  Hvor ofte bør jeg gjennomføre teknisk SEO-audit?
+q116  hard                1          1      TIE  Hvordan sporer jeg konverteringer fra organisk trafikk 
+q117  easy                1          1      TIE  Hvor finner jeg Core Web Vitals-rapporten?
+q118  medium              1          1      TIE  Hvordan benchmarker jeg mot konkurrenter i SEO?
+q119  hard                1          1      TIE  Hvordan beregner jeg langsiktig ROI for SEO?
+q120  easy                1          1      TIE  Kan Looker Studio koble GSC og GA4 i ett dashboard?
+
+TOP-3 RETRIEVAL: WITH PREFIX
+------------------------------------------------------------------------
+  HIT              q1 → [analyse-7(0.6947), tech-1(0.6529), analyse-1(0.5271)] expected=tech-1(0.6529)
+  HIT              q2 → [tech-3(0.6883), nokkel-10(0.5878), intl-4(0.5848)] expected=tech-3(0.6883)
+  HIT              q3 → [tech-2(0.6453), analyse-1(0.5194), strategi-1(0.4973)] expected=tech-2(0.6453)
+  HIT              q4 → [tech-4(0.7277), intl-10(0.6103), schema-1(0.5134)] expected=tech-4(0.7277)
+  HIT              q5 → [tech-5(0.7407), intl-1(0.5490), cro-10(0.4933)] expected=tech-5(0.7407)
+  HIT              q6 → [tech-6(0.6682), schema-9(0.5606), schema-1(0.5333)] expected=tech-6(0.6682)
+  HIT              q7 → [tech-7(0.6610), cro-8(0.5531), analyse-7(0.5417)] expected=tech-7(0.6610)
+  HIT              q8 → [tech-8(0.7470), ecom-2(0.6309), tech-4(0.5581)] expected=tech-8(0.7470)
+  HIT              q9 → [tech-9(0.6975), link-6(0.6738), ecom-1(0.6198)] expected=tech-9(0.6975)
+  HIT              q10 → [ecom-7(0.6326), tech-10(0.6316), nokkel-2(0.5422)] expected=tech-10(0.6316)
+  HIT              q11 → [b2b-1(0.6693), nokkel-1(0.6565), cro-1(0.6278)] expected=b2b-1(0.6693)
+  HIT              q12 → [b2b-3(0.7462), b2b-9(0.5877), b2b-8(0.5667)] expected=b2b-3(0.7462)
+  HIT              q13 → [b2b-2(0.6994), intl-4(0.4897), nokkel-1(0.4816)] expected=b2b-2(0.6994)
+  HIT              q14 → [b2b-4(0.7490), b2b-1(0.6260), nokkel-4(0.5466)] expected=b2b-4(0.7490)
+  HIT              q15 → [b2b-5(0.6606), aeo-5(0.5566), ecom-5(0.5464)] expected=b2b-5(0.6606)
+  HIT              q16 → [b2b-6(0.7041), b2b-1(0.6569), strategi-2(0.6207)] expected=b2b-6(0.7041)
+  HIT              q17 → [b2b-7(0.7508), cro-4(0.5197), analyse-3(0.5182)] expected=b2b-7(0.7508)
+  HIT              q18 → [b2b-8(0.6100), b2b-1(0.5608), nokkel-1(0.5443)] expected=b2b-8(0.6100)
+  HIT              q19 → [b2b-9(0.7509), b2b-1(0.6546), b2b-8(0.5766)] expected=b2b-9(0.7509)
+  HIT              q20 → [b2b-10(0.7080), analyse-9(0.6453), b2b-1(0.6145)] expected=b2b-10(0.7080)
+  HIT              q21 → [lokal-1(0.7858), lokal-10(0.7189), lokal-8(0.6519)] expected=lokal-1(0.7858)
+  HIT              q22 → [lokal-2(0.6105), nokkel-10(0.4627), nokkel-1(0.4614)] expected=lokal-2(0.6105)
+  HIT              q23 → [lokal-3(0.7429), intl-4(0.6699), lokal-9(0.6550)] expected=lokal-3(0.7429)
+  HIT              q24 → [lokal-4(0.6820), analyse-4(0.6788), nokkel-10(0.6062)] expected=lokal-4(0.6820)
+  HIT              q25 → [lokal-5(0.6918), nokkel-10(0.6591), lokal-1(0.6355)] expected=lokal-5(0.6918)
+  HIT              q26 → [lokal-6(0.7054), lokal-3(0.6215), intl-6(0.5658)] expected=lokal-6(0.7054)
+  HIT              q27 → [lokal-3(0.6432), lokal-7(0.6322), intl-6(0.6108)] expected=lokal-7(0.6322)
+  HIT              q28 → [lokal-8(0.7621), ecom-3(0.6467), lokal-6(0.6172)] expected=lokal-8(0.7621)
+  HIT              q29 → [lokal-9(0.7783), lokal-3(0.6223), nokkel-10(0.6086)] expected=lokal-9(0.7783)
+  HIT              q30 → [lokal-10(0.7771), lokal-8(0.5749), lokal-1(0.5612)] expected=lokal-10(0.7771)
+  MISS(rank=6)     q31 → [link-6(0.6273), tech-9(0.6091), link-3(0.5857)] expected=link-1(0.5338)
+  HIT              q32 → [link-3(0.7153), link-6(0.6187), link-7(0.5630)] expected=link-3(0.7153)
+  HIT              q33 → [link-2(0.7446), ecom-5(0.6206), nokkel-10(0.5983)] expected=link-2(0.7446)
+  HIT              q34 → [link-4(0.6547), link-6(0.5922), link-3(0.5674)] expected=link-4(0.6547)
+  MISS(rank=28)    q35 → [link-4(0.6248), link-6(0.6247), link-9(0.6020)] expected=link-5(0.5307)
+  HIT              q36 → [link-6(0.6771), tech-9(0.6771), intl-10(0.5457)] expected=link-6(0.6771)
+  HIT              q37 → [link-7(0.7132), ecom-2(0.5416), nokkel-5(0.5408)] expected=link-7(0.7132)
+  HIT              q38 → [link-8(0.6463), link-3(0.5587), link-6(0.5573)] expected=link-8(0.6463)
+  HIT              q39 → [link-9(0.7401), analyse-8(0.7268), nokkel-7(0.6754)] expected=link-9(0.7401)
+  HIT              q40 → [link-10(0.6930), link-6(0.5638), intl-10(0.5006)] expected=link-10(0.6930)
+  HIT              q41 → [ecom-1(0.7379), intl-4(0.6662), lokal-3(0.6428)] expected=ecom-1(0.7379)
+  HIT              q42 → [ecom-6(0.6345), ecom-1(0.5774), ecom-4(0.5389)] expected=ecom-6(0.6345)
+  HIT              q43 → [ecom-2(0.6564), tech-8(0.5714), aeo-7(0.5547)] expected=ecom-2(0.6564)
+  HIT              q44 → [schema-6(0.7097), ecom-3(0.6954), ecom-1(0.6910)] expected=ecom-3(0.6954)
+  HIT              q45 → [ecom-4(0.6789), ecom-1(0.5960), analyse-5(0.5371)] expected=ecom-4(0.6789)
+  HIT              q46 → [ecom-5(0.6525), ecom-1(0.6213), nokkel-10(0.6193)] expected=ecom-5(0.6525)
+  HIT              q47 → [ecom-7(0.7594), tech-10(0.7120), ecom-10(0.6160)] expected=ecom-7(0.7594)
+  HIT              q48 → [ecom-8(0.7500), intl-1(0.6520), ecom-1(0.6046)] expected=ecom-8(0.7500)
+  MISS(rank=6)     q49 → [ecom-1(0.7307), nokkel-10(0.6693), nokkel-1(0.6621)] expected=ecom-9(0.6429)
+  HIT              q50 → [ecom-10(0.6081), ecom-7(0.5293), ecom-4(0.5135)] expected=ecom-10(0.6081)
+  HIT              q51 → [schema-1(0.7078), aeo-7(0.4900), schema-2(0.4745)] expected=schema-1(0.7078)
+  HIT              q52 → [schema-2(0.6367), schema-1(0.5865), schema-10(0.5700)] expected=schema-2(0.6367)
+  MISS(rank=4)     q53 → [tech-6(0.6426), aeo-5(0.5594), schema-10(0.5413)] expected=schema-3(0.5362)
+  MISS(rank=4)     q54 → [schema-10(0.6389), tech-6(0.6103), schema-9(0.5415)] expected=schema-4(0.5338)
+  HIT              q55 → [schema-5(0.6750), schema-1(0.5745), schema-2(0.5584)] expected=schema-5(0.6750)
+  HIT              q56 → [schema-6(0.7292), ecom-3(0.6752), intl-7(0.5493)] expected=schema-6(0.7292)
+  HIT              q57 → [schema-7(0.6446), schema-10(0.4603), schema-5(0.4489)] expected=schema-7(0.6446)
+  HIT              q58 → [schema-8(0.6624), tech-6(0.5919), aeo-5(0.5410)] expected=schema-8(0.6624)
+  HIT              q59 → [schema-9(0.6626), schema-7(0.5325), ecom-3(0.5317)] expected=schema-9(0.6626)
+  HIT              q60 → [schema-10(0.6872), tech-6(0.5243), schema-6(0.4954)] expected=schema-10(0.6872)
+  HIT              q61 → [aeo-1(0.6371), aeo-5(0.6217), aeo-6(0.5939)] expected=aeo-1(0.6371)
+  HIT              q62 → [aeo-7(0.6930), aeo-1(0.6879), aeo-3(0.5561)] expected=aeo-7(0.6930)
+  HIT              q63 → [aeo-2(0.7117), aeo-1(0.6217), aeo-9(0.5270)] expected=aeo-2(0.7117)
+  HIT              q64 → [aeo-3(0.6616), aeo-1(0.6559), aeo-9(0.6077)] expected=aeo-3(0.6616)
+  HIT              q65 → [aeo-4(0.7677), aeo-1(0.6790), aeo-9(0.5704)] expected=aeo-4(0.7677)
+  HIT              q66 → [aeo-5(0.6892), aeo-8(0.5321), nokkel-7(0.5183)] expected=aeo-5(0.6892)
+  HIT              q67 → [aeo-6(0.7070), tech-2(0.5555), aeo-1(0.4814)] expected=aeo-6(0.7070)
+  HIT              q68 → [aeo-8(0.7016), aeo-7(0.5690), aeo-2(0.4791)] expected=aeo-8(0.7016)
+  HIT              q69 → [aeo-9(0.6379), aeo-1(0.6289), aeo-6(0.5835)] expected=aeo-9(0.6379)
+  HIT              q70 → [aeo-10(0.6908), aeo-7(0.4906), nokkel-1(0.4849)] expected=aeo-10(0.6908)
+  HIT              q71 → [nokkel-1(0.7221), aeo-7(0.6285), intl-4(0.6114)] expected=nokkel-1(0.7221)
+  HIT              q72 → [nokkel-5(0.6960), nokkel-1(0.5453), aeo-7(0.5394)] expected=nokkel-5(0.6960)
+  HIT              q73 → [nokkel-2(0.7045), nokkel-10(0.5995), aeo-7(0.5975)] expected=nokkel-2(0.7045)
+  HIT              q74 → [nokkel-3(0.7082), strategi-3(0.5786), nokkel-1(0.5542)] expected=nokkel-3(0.7082)
+  HIT              q75 → [nokkel-4(0.7696), intl-4(0.6751), nokkel-10(0.6286)] expected=nokkel-4(0.7696)
+  HIT              q76 → [nokkel-6(0.7492), analyse-4(0.5641), analyse-1(0.5402)] expected=nokkel-6(0.7492)
+  HIT              q77 → [nokkel-7(0.7290), analyse-8(0.6282), nokkel-1(0.6259)] expected=nokkel-7(0.7290)
+  HIT              q78 → [nokkel-8(0.6624), aeo-2(0.5586), aeo-1(0.5469)] expected=nokkel-8(0.6624)
+  HIT              q79 → [nokkel-9(0.7020), nokkel-10(0.5853), nokkel-1(0.5578)] expected=nokkel-9(0.7020)
+  HIT              q80 → [nokkel-10(0.7573), nokkel-1(0.6516), nokkel-4(0.6197)] expected=nokkel-10(0.7573)
+  HIT              q81 → [cro-1(0.7254), ecom-1(0.6871), nokkel-1(0.6259)] expected=cro-1(0.7254)
+  HIT              q82 → [cro-6(0.6719), nokkel-1(0.5191), strategi-7(0.4487)] expected=cro-6(0.6719)
+  HIT              q83 → [cro-2(0.7657), cro-1(0.5683), b2b-1(0.5596)] expected=cro-2(0.7657)
+  HIT              q84 → [cro-3(0.6811), nokkel-2(0.5164), cro-8(0.5095)] expected=cro-3(0.6811)
+  MISS(rank=10)    q85 → [schema-1(0.5030), nokkel-2(0.4985), tech-10(0.4983)] expected=cro-4(0.4505)
+  HIT              q86 → [cro-5(0.6707), analyse-4(0.5291), analyse-2(0.5130)] expected=cro-5(0.6707)
+  HIT              q87 → [cro-7(0.6597), schema-6(0.5029), nokkel-1(0.4825)] expected=cro-7(0.6597)
+  HIT              q88 → [cro-8(0.7412), nokkel-2(0.5294), tech-10(0.4947)] expected=cro-8(0.7412)
+  HIT              q89 → [cro-9(0.6871), analyse-6(0.6086), analyse-3(0.6008)] expected=cro-9(0.6871)
+  HIT              q90 → [cro-10(0.6385), cro-1(0.5929), analyse-3(0.5818)] expected=cro-10(0.6385)
+  HIT              q91 → [intl-1(0.7679), ecom-8(0.7382), intl-10(0.6972)] expected=intl-1(0.7679)
+  HIT              q92 → [intl-2(0.6358), intl-4(0.5330), ecom-8(0.5189)] expected=intl-2(0.6358)
+  HIT              q93 → [intl-3(0.6920), analyse-7(0.5436), intl-1(0.5435)] expected=intl-3(0.6920)
+  HIT              q94 → [intl-4(0.8098), nokkel-4(0.6537), intl-9(0.6409)] expected=intl-4(0.8098)
+  HIT              q95 → [intl-5(0.6490), intl-6(0.4806), lokal-6(0.4173)] expected=intl-5(0.6490)
+  HIT              q96 → [intl-6(0.6459), intl-1(0.6112), lokal-3(0.6108)] expected=intl-6(0.6459)
+  HIT              q97 → [intl-7(0.6416), schema-6(0.5079), intl-5(0.4859)] expected=intl-7(0.6416)
+  HIT              q98 → [lokal-3(0.6073), intl-8(0.5978), lokal-6(0.5838)] expected=intl-8(0.5978)
+  HIT              q99 → [intl-9(0.7714), intl-4(0.6911), nokkel-4(0.5588)] expected=intl-9(0.7714)
+  HIT              q100 → [intl-10(0.6776), intl-1(0.5900), ecom-8(0.5064)] expected=intl-10(0.6776)
+  HIT              q101 → [strategi-1(0.6923), analyse-5(0.6133), strategi-8(0.5660)] expected=strategi-1(0.6923)
+  HIT              q102 → [strategi-2(0.7331), b2b-1(0.6634), strategi-10(0.6235)] expected=strategi-2(0.7331)
+  HIT              q103 → [strategi-3(0.6701), nokkel-3(0.6205), aeo-1(0.4764)] expected=strategi-3(0.6701)
+  HIT              q104 → [strategi-4(0.7323), schema-3(0.5454), ecom-5(0.5305)] expected=strategi-4(0.7323)
+  HIT              q105 → [strategi-5(0.5690), ecom-2(0.5391), nokkel-1(0.5262)] expected=strategi-5(0.5690)
+  HIT              q106 → [strategi-6(0.6557), aeo-5(0.5229), schema-2(0.5016)] expected=strategi-6(0.6557)
+  HIT              q107 → [strategi-7(0.7186), nokkel-1(0.5957), b2b-9(0.5577)] expected=strategi-7(0.7186)
+  HIT              q108 → [strategi-8(0.7474), nokkel-7(0.6515), strategi-1(0.5724)] expected=strategi-8(0.7474)
+  HIT              q109 → [strategi-9(0.6023), nokkel-10(0.5917), aeo-5(0.5816)] expected=strategi-9(0.6023)
+  HIT              q110 → [strategi-10(0.7397), b2b-1(0.6741), strategi-2(0.6463)] expected=strategi-10(0.7397)
+  HIT              q111 → [analyse-1(0.7581), analyse-7(0.6482), nokkel-10(0.6367)] expected=analyse-1(0.7581)
+  HIT              q112 → [analyse-2(0.6159), intl-5(0.5943), analyse-1(0.5896)] expected=analyse-2(0.6159)
+  HIT              q113 → [analyse-3(0.7349), analyse-1(0.6723), nokkel-10(0.6385)] expected=analyse-3(0.7349)
+  HIT              q114 → [analyse-4(0.7770), nokkel-10(0.6775), analyse-1(0.6638)] expected=analyse-4(0.7770)
+  HIT              q115 → [analyse-5(0.7473), analyse-1(0.6156), strategi-1(0.6133)] expected=analyse-5(0.7473)
+  HIT              q116 → [analyse-6(0.7501), analyse-2(0.6309), analyse-3(0.5915)] expected=analyse-6(0.7501)
+  HIT              q117 → [analyse-7(0.6955), analyse-1(0.5793), tech-1(0.5695)] expected=analyse-7(0.6955)
+  HIT              q118 → [analyse-8(0.7091), nokkel-7(0.6482), nokkel-10(0.6326)] expected=analyse-8(0.7091)
+  HIT              q119 → [analyse-9(0.7269), analyse-3(0.5779), nokkel-10(0.5565)] expected=analyse-9(0.7269)
+  HIT              q120 → [analyse-10(0.6911), analyse-2(0.5006), schema-7(0.4811)] expected=analyse-10(0.6911)
+
+TOP-3 RETRIEVAL: WITHOUT PREFIX
+------------------------------------------------------------------------
+  HIT              q1 → [tech-1(0.6737), analyse-7(0.6648), ecom-7(0.4754)] expected=tech-1(0.6737)
+  HIT              q2 → [tech-3(0.7210), tech-10(0.5978), lokal-4(0.5876)] expected=tech-3(0.7210)
+  HIT              q3 → [tech-2(0.6245), ecom-4(0.4517), strategi-1(0.4507)] expected=tech-2(0.6245)
+  HIT              q4 → [tech-4(0.7197), intl-10(0.6173), tech-6(0.5255)] expected=tech-4(0.7197)
+  HIT              q5 → [tech-5(0.7441), cro-10(0.5435), intl-1(0.5007)] expected=tech-5(0.7441)
+  HIT              q6 → [tech-6(0.6548), schema-9(0.5153), schema-1(0.4306)] expected=tech-6(0.6548)
+  HIT              q7 → [tech-7(0.7009), cro-8(0.5966), analyse-7(0.5267)] expected=tech-7(0.7009)
+  HIT              q8 → [tech-8(0.8004), ecom-2(0.6351), nokkel-5(0.5436)] expected=tech-8(0.8004)
+  HIT              q9 → [tech-9(0.7454), link-6(0.6706), link-10(0.6083)] expected=tech-9(0.7454)
+  HIT              q10 → [ecom-7(0.6478), tech-10(0.6390), cro-8(0.5436)] expected=tech-10(0.6390)
+  HIT              q11 → [b2b-1(0.7046), b2b-6(0.6815), cro-1(0.6483)] expected=b2b-1(0.7046)
+  HIT              q12 → [b2b-3(0.7829), b2b-9(0.5958), b2b-8(0.5680)] expected=b2b-3(0.7829)
+  HIT              q13 → [b2b-2(0.7153), b2b-6(0.4593), cro-1(0.4494)] expected=b2b-2(0.7153)
+  HIT              q14 → [b2b-4(0.7869), b2b-1(0.6236), strategi-2(0.5448)] expected=b2b-4(0.7869)
+  HIT              q15 → [b2b-5(0.6816), strategi-5(0.5410), b2b-6(0.5400)] expected=b2b-5(0.6816)
+  HIT              q16 → [b2b-6(0.7170), b2b-1(0.6666), strategi-2(0.6533)] expected=b2b-6(0.7170)
+  HIT              q17 → [b2b-7(0.7377), b2b-10(0.4961), cro-4(0.4810)] expected=b2b-7(0.7377)
+  HIT              q18 → [b2b-8(0.7068), b2b-1(0.6006), b2b-6(0.6002)] expected=b2b-8(0.7068)
+  HIT              q19 → [b2b-9(0.8096), b2b-1(0.6822), b2b-8(0.5971)] expected=b2b-9(0.8096)
+  HIT              q20 → [b2b-10(0.7390), b2b-1(0.6339), analyse-9(0.6208)] expected=b2b-10(0.7390)
+  HIT              q21 → [lokal-1(0.8148), lokal-10(0.7264), lokal-8(0.6656)] expected=lokal-1(0.8148)
+  HIT              q22 → [lokal-2(0.5694), strategi-1(0.3794), ecom-7(0.3617)] expected=lokal-2(0.5694)
+  HIT              q23 → [lokal-3(0.7757), intl-4(0.6815), nokkel-4(0.6701)] expected=lokal-3(0.7757)
+  HIT              q24 → [lokal-4(0.7348), analyse-4(0.6338), lokal-1(0.5656)] expected=lokal-4(0.7348)
+  HIT              q25 → [lokal-5(0.7534), lokal-1(0.6502), ecom-5(0.6304)] expected=lokal-5(0.7534)
+  HIT              q26 → [lokal-6(0.7218), intl-6(0.5633), lokal-3(0.5544)] expected=lokal-6(0.7218)
+  HIT              q27 → [lokal-7(0.6635), intl-6(0.6162), link-6(0.6015)] expected=lokal-7(0.6635)
+  HIT              q28 → [lokal-8(0.7707), lokal-6(0.6301), ecom-3(0.6225)] expected=lokal-8(0.7707)
+  HIT              q29 → [lokal-9(0.7918), lokal-3(0.6141), nokkel-10(0.6024)] expected=lokal-9(0.7918)
+  HIT              q30 → [lokal-10(0.8087), lokal-1(0.5962), lokal-8(0.5842)] expected=lokal-10(0.8087)
+  MISS(rank=6)     q31 → [tech-9(0.5808), link-6(0.5705), link-3(0.5598)] expected=link-1(0.4995)
+  HIT              q32 → [link-3(0.7274), link-6(0.6054), link-7(0.5638)] expected=link-3(0.7274)
+  HIT              q33 → [link-2(0.8034), ecom-5(0.6298), strategi-4(0.6026)] expected=link-2(0.8034)
+  HIT              q34 → [link-4(0.6800), link-6(0.5860), link-3(0.5785)] expected=link-4(0.6800)
+  MISS(rank=10)    q35 → [link-4(0.6702), tech-9(0.6195), link-6(0.6181)] expected=link-5(0.5572)
+  HIT              q36 → [link-6(0.6979), tech-9(0.6841), link-3(0.5535)] expected=link-6(0.6979)
+  HIT              q37 → [link-7(0.7575), link-9(0.5708), link-3(0.5704)] expected=link-7(0.7575)
+  HIT              q38 → [link-8(0.6570), link-3(0.5133), link-4(0.4980)] expected=link-8(0.6570)
+  HIT              q39 → [link-9(0.7569), analyse-8(0.7421), nokkel-7(0.6490)] expected=link-9(0.7569)
+  HIT              q40 → [link-10(0.7066), link-6(0.5392), intl-10(0.4686)] expected=link-10(0.7066)
+  HIT              q41 → [ecom-1(0.7437), ecom-10(0.6538), ecom-5(0.6377)] expected=ecom-1(0.7437)
+  HIT              q42 → [ecom-6(0.6980), ecom-4(0.5689), ecom-1(0.5186)] expected=ecom-6(0.6980)
+  HIT              q43 → [ecom-2(0.6552), tech-8(0.5892), strategi-1(0.5110)] expected=ecom-2(0.6552)
+  HIT              q44 → [schema-6(0.6978), ecom-3(0.6942), ecom-1(0.6676)] expected=ecom-3(0.6942)
+  HIT              q45 → [ecom-4(0.6999), ecom-1(0.5961), ecom-10(0.5638)] expected=ecom-4(0.6999)
+  HIT              q46 → [ecom-5(0.7216), lokal-5(0.6513), ecom-1(0.6238)] expected=ecom-5(0.7216)
+  HIT              q47 → [ecom-7(0.8144), tech-10(0.7411), cro-8(0.6241)] expected=ecom-7(0.8144)
+  HIT              q48 → [ecom-8(0.7739), intl-1(0.6241), ecom-1(0.5741)] expected=ecom-8(0.7739)
+  MISS(rank=4)     q49 → [ecom-1(0.7334), ecom-5(0.6987), strategi-1(0.6795)] expected=ecom-9(0.6547)
+  HIT              q50 → [ecom-10(0.5996), ecom-7(0.5480), tech-10(0.5074)] expected=ecom-10(0.5996)
+  HIT              q51 → [schema-1(0.6746), cro-3(0.4800), aeo-5(0.4543)] expected=schema-1(0.6746)
+  HIT              q52 → [schema-2(0.6020), schema-10(0.5634), tech-6(0.5112)] expected=schema-2(0.6020)
+  MISS(rank=6)     q53 → [tech-6(0.6777), strategi-5(0.5933), link-5(0.5782)] expected=schema-3(0.5638)
+  HIT              q54 → [schema-10(0.6535), tech-6(0.6018), schema-4(0.5899)] expected=schema-4(0.5899)
+  HIT              q55 → [schema-5(0.6994), schema-2(0.5611), tech-6(0.5605)] expected=schema-5(0.6994)
+  HIT              q56 → [schema-6(0.7295), ecom-3(0.6818), intl-7(0.5595)] expected=schema-6(0.7295)
+  HIT              q57 → [schema-7(0.6283), schema-10(0.4388), tech-6(0.4223)] expected=schema-7(0.6283)
+  HIT              q58 → [schema-8(0.6334), tech-6(0.6222), aeo-5(0.5580)] expected=schema-8(0.6334)
+  HIT              q59 → [schema-9(0.6663), ecom-3(0.5252), schema-7(0.5100)] expected=schema-9(0.6663)
+  HIT              q60 → [schema-10(0.6846), tech-6(0.4767), lokal-8(0.4438)] expected=schema-10(0.6846)
+  HIT              q61 → [aeo-5(0.6485), aeo-1(0.6315), ecom-5(0.6040)] expected=aeo-1(0.6315)
+  HIT              q62 → [aeo-1(0.6225), aeo-7(0.6061), aeo-9(0.5228)] expected=aeo-7(0.6061)
+  HIT              q63 → [aeo-2(0.7152), aeo-1(0.5909), aeo-9(0.4917)] expected=aeo-2(0.7152)
+  HIT              q64 → [aeo-3(0.7019), aeo-1(0.6630), aeo-9(0.6432)] expected=aeo-3(0.7019)
+  HIT              q65 → [aeo-4(0.7647), aeo-1(0.6664), aeo-9(0.5679)] expected=aeo-4(0.7647)
+  HIT              q66 → [aeo-5(0.6840), aeo-8(0.4938), nokkel-7(0.4704)] expected=aeo-5(0.6840)
+  HIT              q67 → [aeo-6(0.7555), tech-2(0.5888), aeo-1(0.4742)] expected=aeo-6(0.7555)
+  HIT              q68 → [aeo-8(0.6850), aeo-7(0.4698), aeo-10(0.4555)] expected=aeo-8(0.6850)
+  HIT              q69 → [aeo-9(0.6508), aeo-1(0.6152), aeo-6(0.5926)] expected=aeo-9(0.6508)
+  HIT              q70 → [aeo-10(0.7091), cro-6(0.4756), analyse-8(0.4381)] expected=aeo-10(0.7091)
+  HIT              q71 → [nokkel-1(0.7710), nokkel-10(0.6354), nokkel-9(0.6280)] expected=nokkel-1(0.7710)
+  HIT              q72 → [nokkel-5(0.7106), nokkel-9(0.5103), nokkel-3(0.4975)] expected=nokkel-5(0.7106)
+  HIT              q73 → [nokkel-2(0.7277), ecom-5(0.6112), nokkel-10(0.5997)] expected=nokkel-2(0.7277)
+  HIT              q74 → [nokkel-3(0.6967), strategi-3(0.6054), nokkel-1(0.4811)] expected=nokkel-3(0.6967)
+  HIT              q75 → [nokkel-4(0.8010), intl-4(0.6861), nokkel-1(0.6373)] expected=nokkel-4(0.8010)
+  HIT              q76 → [nokkel-6(0.7666), analyse-4(0.5684), analyse-1(0.5413)] expected=nokkel-6(0.7666)
+  HIT              q77 → [nokkel-7(0.7295), analyse-8(0.6474), link-9(0.6230)] expected=nokkel-7(0.7295)
+  HIT              q78 → [nokkel-8(0.6469), aeo-2(0.5609), link-4(0.5500)] expected=nokkel-8(0.6469)
+  HIT              q79 → [nokkel-9(0.7161), nokkel-10(0.5315), nokkel-1(0.5137)] expected=nokkel-9(0.7161)
+  HIT              q80 → [nokkel-10(0.7780), nokkel-1(0.6825), nokkel-4(0.6321)] expected=nokkel-10(0.7780)
+  HIT              q81 → [cro-1(0.7479), ecom-1(0.6643), b2b-1(0.6367)] expected=cro-1(0.7479)
+  HIT              q82 → [cro-6(0.7304), strategi-7(0.4341), cro-10(0.4283)] expected=cro-6(0.7304)
+  HIT              q83 → [cro-2(0.8325), cro-1(0.5998), b2b-1(0.5704)] expected=cro-2(0.8325)
+  HIT              q84 → [cro-3(0.7128), cro-8(0.5142), cro-1(0.4509)] expected=cro-3(0.7128)
+  MISS(rank=7)     q85 → [tech-10(0.5006), cro-8(0.4818), ecom-7(0.4811)] expected=cro-4(0.4278)
+  HIT              q86 → [cro-5(0.6875), analyse-2(0.4803), cro-9(0.4748)] expected=cro-5(0.6875)
+  HIT              q87 → [cro-7(0.6984), tech-10(0.4187), b2b-7(0.3982)] expected=cro-7(0.6984)
+  HIT              q88 → [cro-8(0.7898), ecom-7(0.5187), tech-10(0.5153)] expected=cro-8(0.7898)
+  HIT              q89 → [cro-9(0.7418), analyse-6(0.6368), cro-10(0.6192)] expected=cro-9(0.7418)
+  HIT              q90 → [cro-10(0.6637), ecom-7(0.5914), cro-1(0.5718)] expected=cro-10(0.6637)
+  HIT              q91 → [intl-1(0.7801), ecom-8(0.7778), intl-10(0.7074)] expected=intl-1(0.7801)
+  HIT              q92 → [intl-2(0.6306), ecom-8(0.4965), intl-8(0.4372)] expected=intl-2(0.6306)
+  HIT              q93 → [intl-3(0.6970), analyse-7(0.5011), intl-1(0.5007)] expected=intl-3(0.6970)
+  HIT              q94 → [intl-4(0.7922), intl-9(0.6460), nokkel-4(0.6410)] expected=intl-4(0.7922)
+  HIT              q95 → [intl-5(0.6222), intl-6(0.4970), intl-2(0.4465)] expected=intl-5(0.6222)
+  HIT              q96 → [intl-6(0.6903), lokal-7(0.6181), ecom-8(0.6169)] expected=intl-6(0.6903)
+  HIT              q97 → [intl-7(0.6816), schema-6(0.4615), ecom-3(0.4475)] expected=intl-7(0.6816)
+  HIT              q98 → [lokal-6(0.6189), intl-8(0.6185), intl-3(0.5798)] expected=intl-8(0.6185)
+  HIT              q99 → [intl-9(0.7993), intl-4(0.6693), ecom-8(0.5612)] expected=intl-9(0.7993)
+  HIT              q100 → [intl-10(0.6936), intl-1(0.5821), ecom-8(0.5382)] expected=intl-10(0.6936)
+  HIT              q101 → [strategi-1(0.6852), analyse-5(0.5705), strategi-8(0.5069)] expected=strategi-1(0.6852)
+  HIT              q102 → [strategi-2(0.7570), b2b-1(0.6459), strategi-10(0.5843)] expected=strategi-2(0.7570)
+  HIT              q103 → [strategi-3(0.7237), nokkel-3(0.5936), strategi-9(0.4633)] expected=strategi-3(0.7237)
+  HIT              q104 → [strategi-4(0.7365), schema-3(0.5307), strategi-6(0.5278)] expected=strategi-4(0.7365)
+  HIT              q105 → [strategi-5(0.5944), link-4(0.5293), b2b-6(0.5089)] expected=strategi-5(0.5944)
+  HIT              q106 → [strategi-6(0.6911), aeo-5(0.5011), strategi-5(0.4544)] expected=strategi-6(0.6911)
+  HIT              q107 → [strategi-7(0.7556), b2b-9(0.5794), nokkel-1(0.5539)] expected=strategi-7(0.7556)
+  HIT              q108 → [strategi-8(0.7397), nokkel-7(0.6338), strategi-1(0.5557)] expected=strategi-8(0.7397)
+  HIT              q109 → [strategi-9(0.6093), aeo-5(0.5688), nokkel-10(0.5326)] expected=strategi-9(0.6093)
+  HIT              q110 → [strategi-10(0.7348), b2b-1(0.6899), strategi-2(0.6665)] expected=strategi-10(0.7348)
+  HIT              q111 → [analyse-1(0.7807), analyse-7(0.6576), intl-5(0.6355)] expected=analyse-1(0.7807)
+  HIT              q112 → [analyse-2(0.6558), analyse-6(0.6249), intl-5(0.5711)] expected=analyse-2(0.6558)
+  HIT              q113 → [analyse-3(0.7371), analyse-1(0.6589), analyse-5(0.6473)] expected=analyse-3(0.7371)
+  HIT              q114 → [analyse-4(0.7854), nokkel-10(0.6551), analyse-1(0.6374)] expected=analyse-4(0.7854)
+  HIT              q115 → [analyse-5(0.7734), strategi-1(0.6218), analyse-1(0.5960)] expected=analyse-5(0.7734)
+  HIT              q116 → [analyse-6(0.7773), analyse-2(0.6627), analyse-3(0.5546)] expected=analyse-6(0.7773)
+  HIT              q117 → [analyse-7(0.6896), tech-1(0.5895), analyse-1(0.5481)] expected=analyse-7(0.6896)
+  HIT              q118 → [analyse-8(0.7442), link-9(0.6481), nokkel-7(0.6408)] expected=analyse-8(0.7442)
+  HIT              q119 → [analyse-9(0.7494), analyse-3(0.5708), analyse-5(0.5522)] expected=analyse-9(0.7494)
+  HIT              q120 → [analyse-10(0.6875), analyse-2(0.4880), schema-7(0.4504)] expected=analyse-10(0.6875)
+
+ADDITIONAL METRICS
+------------------------------------------------------------------------
+  Mean rank of expected doc (WITH prefix):    1.48
+  Mean rank of expected doc (WITHOUT prefix): 1.29
+  Queries where prefix wins:  3/120
+  Queries where prefix loses: 6/120
+  Queries tied:               111/120
+
+========================================================================

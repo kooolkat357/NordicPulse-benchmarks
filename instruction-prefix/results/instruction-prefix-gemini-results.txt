@@ -1,0 +1,36 @@
+========================================================================
+INSTRUCTION PREFIX BENCHMARK: Gemini gemini-embedding-2
+Date: 2026-05-07
+Model: gemini-embedding-2 (3072 dimensions, Google API)
+Corpus: 120 documents, 12 topic groups
+Queries: 120 with ground truth
+WITH: taskType=RETRIEVAL_QUERY (queries) + RETRIEVAL_DOCUMENT (docs)
+WITHOUT: taskType=SEMANTIC_SIMILARITY (both queries and docs)
+========================================================================
+
+SUMMARY
+------------------------------------------------------------------------
+Metric                    WITH taskType    WITHOUT (SIM)      Delta
+------------------------------------------------------------------------
+Recall@1                         93.3%           93.3%     +0.0%
+Recall@3                        100.0%          100.0%     +0.0%
+Recall@5                        100.0%          100.0%     +0.0%
+Recall@10                       100.0%          100.0%     +0.0%
+MRR                             0.9653          0.9653     +0.0%
+------------------------------------------------------------------------
+
+RECALL@3 BY DIFFICULTY
+------------------------------------------------------------------------
+  easy       WITH: 100% (47/47)  WITHOUT: 100% (47/47)
+  medium     WITH: 100% (51/51)  WITHOUT: 100% (51/51)
+  hard       WITH: 100% (22/22)  WITHOUT: 100% (22/22)
+
+ADDITIONAL METRICS
+------------------------------------------------------------------------
+  Mean rank of expected doc (WITH taskType):    1.07
+  Mean rank of expected doc (WITHOUT taskType): 1.07
+  Queries where taskType wins:  0/120
+  Queries where taskType loses: 0/120
+  Queries tied:                 120/120
+
+========================================================================

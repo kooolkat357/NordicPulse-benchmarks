@@ -1,0 +1,72 @@
+========================================================================
+INSTRUCTION PREFIX BENCHMARK: nomic-embed-text (instruction-trained)
+Date: 2026-05-07
+Model: nomic-embed-text (768 dimensions, local via Ollama)
+Corpus: 120 documents, 12 topic groups
+Queries: 120 with ground truth
+Document prefix: "search_document: " (nomic instruction format)
+Query prefix: "search_query: " (nomic instruction format)
+Comparison: WITH prefix (correct usage) vs WITHOUT prefix (raw text)
+========================================================================
+
+SUMMARY
+------------------------------------------------------------------------
+Metric                      WITH prefix   WITHOUT prefix      Delta
+------------------------------------------------------------------------
+Recall@1                         52.5%           54.2%     -3.1%
+Recall@3                         70.8%           68.3%     +3.7%
+Recall@5                         80.8%           81.7%     -1.0%
+Recall@10                        89.2%           85.0%     +4.9%
+MRR                             0.6501          0.6494     +0.1%
+------------------------------------------------------------------------
+
+RECALL@3 BY DIFFICULTY
+------------------------------------------------------------------------
+  easy       WITH: 72% (34/47)  WITHOUT: 72% (34/47)
+  medium     WITH: 67% (34/51)  WITHOUT: 65% (33/51)
+  hard       WITH: 77% (17/22)  WITHOUT: 68% (15/22)
+
+ADDITIONAL METRICS
+------------------------------------------------------------------------
+  Mean rank of expected doc (WITH prefix):    5.62
+  Mean rank of expected doc (WITHOUT prefix): 6.57
+  Queries where prefix wins:  29/120
+  Queries where prefix loses: 27/120
+  Queries tied:               64/120
+
+PER-QUERY DETAIL (first 30)
+------------------------------------------------------------------------
+ID    Diff     WITH    NO  Winner  Query
+------------------------------------------------------------------------
+q1    easy        1    13  PREFIX  Hva er Core Web Vitals og hva bør verdiene ligge p
+q2    medium      1     2  PREFIX  Hvordan påvirker JavaScript-rendering SEO-rangerin
+q3    easy        1     1     TIE  Hva er crawl-budsjett og hvordan optimaliserer jeg
+q4    easy        1     1     TIE  Hvordan setter jeg opp XML-sitemaps for et stort n
+q5    medium      4    10  PREFIX  Hvilke feil er vanligst ved migrering til HTTPS?
+q6    hard       48    85  PREFIX  Hvilke typer JSON-LD bør jeg implementere?
+q7    medium      1     1     TIE  Hva er kravene for mobiloptimalisering etter mobil
+q8    easy        1     1     TIE  Hvordan bruker jeg kanoniske URLer for å unngå dup
+q9    medium     11    13  PREFIX  Hva er optimal intern lenkestruktur for SEO?
+q10   hard        4    11  PREFIX  Hvordan måler jeg effekten av sidehastighet på kon
+q11   hard        9    28  PREFIX  Hva er den mest effektive innholdsstrategien for B
+q12   easy        1     1     TIE  Hvorfor er casestudier viktige i B2B?
+q13   easy        1     1     TIE  Hva er account-based marketing og hvordan fungerer
+q14   medium      1     1     TIE  Hva er normal åpningsrate for B2B-nyhetsbrev i Nor
+q15   medium      1     1     TIE  Hvordan bygger jeg thought leadership gjennom innh
+q16   medium      3     9  PREFIX  Hvordan distribuerer jeg B2B-innhold effektivt?
+q17   easy        1     1     TIE  Hva er lead scoring i marketing automation?
+q18   medium      1     1     TIE  Fungerer videomarkedsføring i B2B-segmentet?
+q19   hard        1     1     TIE  Hvor mye research gjør B2B-kjøpere før de tar kont
+q20   hard        2     1    NONE  Hvordan beregner jeg ROI på innholdsmarkedsføring 
+q21   medium      1     4  PREFIX  Hvordan optimaliserer jeg Google Business Profile 
+q22   easy        1     1     TIE  Hva er NAP-konsistens og hvorfor er det viktig?
+q23   medium      2     4  PREFIX  Hvilke søkeord bruker folk i lokale søk i Norge?
+q24   easy        4     2    NONE  Hva bestemmer rangeringen i Google Maps?
+q25   easy        2     1    NONE  Hvor viktig er kundeanmeldelser for lokal SEO?
+q26   medium      1     1     TIE  Hvordan lager jeg lokale landingssider for flere l
+q27   hard        1     1     TIE  Hvordan bygger jeg lokale lenker i Norge?
+q28   medium      1     1     TIE  Hvilken schema markup trenger en lokal bedrift?
+q29   easy        1     1     TIE  Er voice search viktig for lokale bedrifter?
+q30   medium     27    19    NONE  Hvordan kommer jeg inn i Google Local Pack?
+
+========================================================================

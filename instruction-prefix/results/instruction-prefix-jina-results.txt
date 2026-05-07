@@ -1,0 +1,35 @@
+========================================================================
+INSTRUCTION PREFIX BENCHMARK: Jina AI jina-embeddings-v3
+Date: 2026-05-07
+Model: jina-embeddings-v3 (1024 dimensions, Berlin-based)
+Corpus: 120 docs, 120 queries
+WITH: task=retrieval.query (queries) + retrieval.passage (docs)
+WITHOUT: task=retrieval.passage (both)
+========================================================================
+
+SUMMARY
+------------------------------------------------------------------------
+Metric                        WITH task     WITHOUT task      Delta
+------------------------------------------------------------------------
+Recall@1                         94.2%           87.5%     +7.6%
+Recall@3                        100.0%           95.0%     +5.3%
+Recall@5                        100.0%           98.3%     +1.7%
+Recall@10                       100.0%           98.3%     +1.7%
+MRR                             0.9681          0.9161     +5.7%
+------------------------------------------------------------------------
+
+RECALL@3 BY DIFFICULTY
+------------------------------------------------------------------------
+  easy       WITH: 100% (47/47)  WITHOUT: 96% (45/47)
+  medium     WITH: 100% (51/51)  WITHOUT: 98% (50/51)
+  hard       WITH: 100% (22/22)  WITHOUT: 86% (19/22)
+
+ADDITIONAL METRICS
+------------------------------------------------------------------------
+  Mean rank (WITH):    1.07
+  Mean rank (WITHOUT): 1.84
+  Prefix wins:  13/120
+  Prefix loses: 2/120
+  Tied:         105/120
+
+========================================================================
